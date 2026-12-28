@@ -1,0 +1,31 @@
+{
+  "name": "Sai TV Music",
+  "short_name": "TV Music",
+  "description": "TV music player for YouTube Music links, Amazon Music and your MP3s.",
+  "start_url": "/Sai-TV-Music/",
+  "scope": "/Sai-TV-Music/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#07030f",
+  "theme_color": "#07030f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

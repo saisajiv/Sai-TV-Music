@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sai TV Music</title>
+<meta name="theme-color" content="#07030f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sai TV Music">
+<meta name="description" content="Sai TV Music - TV music player for YouTube Music links, Amazon Music and your MP3s.">
+<meta property="og:title" content="Sai TV Music">
+<meta property="og:description" content="TV music player for YouTube Music links, Amazon Music and your MP3s.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saisajiv.github.io/Sai-TV-Music/">
+<meta property="og:image" content="https://saisajiv.github.io/Sai-TV-Music/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sai TV Music">
+<meta name="twitter:description" content="TV music player for YouTube Music links, Amazon Music and your MP3s.">
+<meta name="twitter:image" content="https://saisajiv.github.io/Sai-TV-Music/logo.png">
+
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#05020b;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{overflow-x:hidden}
+:root{--accent:#a855f7;--accent2:#ec4899;--accent3:#22d3ee;--muted:rgba(255,255,255,.72);--bg1:#2e1065;--bg2:#831843;--bg3:#164e63}
+body[data-theme="neon"]{--accent:#22ffcc;--accent2:#00a3ff;--accent3:#c084fc;--bg1:#022c22;--bg2:#082f49;--bg3:#3b0764}
+body[data-theme="sunset"]{--accent:#fb923c;--accent2:#f43f5e;--accent3:#facc15;--bg1:#431407;--bg2:#881337;--bg3:#713f12}
+.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 15% 10%,var(--bg1),transparent 65%),radial-gradient(900px 650px at 85% 15%,var(--bg2),transparent 65%),radial-gradient(1000px 700px at 50% 105%,var(--bg3),transparent 65%),#05020b;filter:saturate(1.25)}
+.aurora:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.62))}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:18px clamp(18px,4vw,54px);backdrop-filter:blur(28px) saturate(1.8);background:rgba(5,2,11,.42);border-bottom:1px solid rgba(255,255,255,.14)}
+.logo{font-size:clamp(28px,4vw,48px);font-weight:950;letter-spacing:-.04em}.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);font-weight:650}.spacer{flex:1}.clock{font-size:clamp(20px,3vw,34px);font-weight:900;text-align:right}.date{color:var(--muted);font-size:13px;text-align:right}
+main{padding:24px clamp(18px,4vw,54px) 120px;max-width:1720px;margin:auto}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.12),0 24px 70px rgba(0,0,0,.42);backdrop-filter:blur(30px) saturate(2.05) brightness(1.12);border-radius:30px}
+.hero{display:grid;grid-template-columns:minmax(320px,560px) 1fr;gap:28px;padding:28px;align-items:stretch}
+.artwrap{position:relative;min-height:420px;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 30% 20%,var(--accent2),transparent 42%),radial-gradient(circle at 75% 80%,var(--accent3),transparent 45%),linear-gradient(145deg,var(--accent),#120826 68%);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.artnote{font-size:170px;filter:drop-shadow(0 22px 35px rgba(0,0,0,.45));animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
+#ytBox{position:absolute;inset:0;display:none;background:#000}#ytBox iframe{width:100%;height:100%;border:0}
+.now{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--accent3);font-weight:950;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,82px);line-height:.95;margin:10px 0;letter-spacing:-.05em;overflow-wrap:anywhere}
+.source{color:var(--muted);font-size:clamp(17px,2vw,24px);font-weight:700}
+#viz{height:92px;display:flex;align-items:flex-end;gap:5px;margin:26px 0 8px}.bar{flex:1;min-width:4px;border-radius:99px;background:linear-gradient(180deg,var(--accent3),var(--accent),var(--accent2));height:18%;transition:height .12s}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+button,.tile,input,select{font:inherit;color:#fff}
+button{border:1px solid rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));backdrop-filter:blur(22px) saturate(1.8);border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.28)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:20px;padding:16px 30px}
+button.on{outline:3px solid var(--accent3);background:linear-gradient(135deg,var(--accent),var(--accent3))}
+:focus{outline:none}.focusable:focus,button:focus,input:focus,select:focus,.tile:focus{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgba(168,85,247,.65),0 22px 55px rgba(0,0,0,.5);transform:scale(1.035);z-index:2}
+input,select{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:14px 16px;min-width:0}
+input::placeholder{color:rgba(255,255,255,.55)}input[type=range]{accent-color:var(--accent);padding:0}
+.seekrow{display:grid;grid-template-columns:58px 1fr 58px;gap:12px;align-items:center;color:var(--muted);font-weight:800;margin-top:12px}
+.volrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-weight:800;margin-top:8px}
+section{margin-top:34px}h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 16px;letter-spacing:-.03em}.hint{color:var(--muted);font-weight:650;line-height:1.45}
+.row{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 18px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.tile{flex:0 0 250px;min-height:190px;text-align:left;border-radius:28px;padding:22px;border:1px solid rgba(255,255,255,.24);background:linear-gradient(150deg,rgba(168,85,247,.45),rgba(255,255,255,.06));backdrop-filter:blur(28px) saturate(2);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 22px 55px rgba(0,0,0,.38);transition:transform .15s}
+.tile .ico{font-size:58px;display:block;margin-bottom:34px}.tile b{font-size:25px;display:block}.tile small{color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{padding:24px}.panel h2{font-size:32px}
+.form{display:flex;gap:10px;flex-wrap:wrap}.form input{flex:1 1 280px}
+.list{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto;padding-right:4px}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border-radius:20px;padding:14px 16px}
+.item .n{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:23px}
+.item b{display:block;overflow-wrap:anywhere}.item small{color:var(--muted);font-weight:700}.item.playing{outline:3px solid var(--accent3)}
+.empty{color:var(--muted);font-weight:700;padding:18px;border:1px dashed rgba(255,255,255,.3);border-radius:20px}
+.drop{border:2px dashed rgba(255,255,255,.38);border-radius:24px;padding:24px;text-align:center;color:var(--muted);font-weight:800}.drop.drag{background:rgba(168,85,247,.28);color:#fff}
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,120px);z-index:60;max-width:min(92vw,760px);padding:16px 22px;border-radius:999px;background:rgba(10,5,24,.72);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(28px) saturate(2);font-weight:900;text-align:center;transition:transform .25s}#toast.show{transform:translate(-50%,0)}
+#saver{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:radial-gradient(circle at 50% 35%,var(--bg2),transparent 55%),radial-gradient(circle at 20% 90%,var(--bg3),transparent 55%),#030108;text-align:center;padding:30px}
+#saver.show{display:grid}#saver .big{font-size:clamp(54px,10vw,140px);font-weight:950;letter-spacing:-.05em}#saverViz{height:150px;display:flex;align-items:flex-end;gap:6px;justify-content:center;margin:28px auto;max-width:900px}
+.keys{color:var(--muted);font-weight:700;line-height:1.7}kbd{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-bottom-width:3px;border-radius:8px;padding:2px 8px;color:#fff}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.artwrap{min-height:330px}.grid{grid-template-columns:1fr}.tag{display:none}.tile{flex-basis:215px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-theme="purple">
+<div class="aurora"></div>
+<header>
+  <div><div class="logo">Sai TV <span>Music</span> 🎵</div><div class="tag">YouTube Music • Amazon Music • Your MP3s</div></div>
+  <div class="spacer"></div>
+  <select id="themeSel" class="focusable" aria-label="Theme"><option value="purple">Purple Black</option><option value="neon">Neon</option><option value="sunset">Sunset</option></select>
+  <button id="fsBtn" class="focusable">⛶ Fullscreen</button>
+  <div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
+</header>
+<main>
+  <div class="hero glass">
+    <div class="artwrap"><div class="artnote" id="artNote">🎧</div><div id="ytBox"></div></div>
+    <div class="now">
+      <div class="eyebrow" id="stateLabel">Ready</div>
+      <h1 id="nowTitle">Pick a song, Sai</h1>
+      <div class="source" id="nowSource">Upload MP3s, paste a YouTube Music link, or open Amazon Music.</div>
+      <div id="viz" aria-hidden="true"></div>
+      <div class="seekrow"><span id="curTime">0:00</span><input id="seek" class="focusable" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="durTime">0:00</span></div>
+      <div class="controls">
+        <button id="prevBtn" class="focusable">⏮ Prev</button>
+        <button id="playBtn" class="primary focusable">▶ Play</button>
+        <button id="nextBtn" class="focusable">Next ⏭</button>
+        <button id="shuffleBtn" class="focusable">🔀 Shuffle</button>
+        <button id="repeatBtn" class="focusable">🔁 Repeat</button>
+      </div>
+      <div class="volrow"><span>🔊 Volume</span><input id="vol" class="focusable" type="range" min="0" max="100" value="85" aria-label="Volume">
+        <span>🌙 Sleep</span><select id="sleepSel" class="focusable"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+        <span id="sleepLabel"></span></div>
+      <p class="hint">Remote: arrow keys move, Enter opens, Esc goes back. Space plays/pauses when not typing.</p>
+    </div>
+  </div>
+
+  <section><h2>Sources</h2><div class="row" id="sourceRow">
+    <button class="tile focusable" id="uploadTile"><span class="ico">💾</span><b>My MP3s</b><small>Upload or drag MP3 files from this device. They stay on your device.</small></button>
+    <button class="tile focusable" id="ytmTile"><span class="ico">▶️</span><b>YouTube Music</b><small>Opens music.youtube.com. Or paste a song link below to play inside here.</small></button>
+    <button class="tile focusable" id="ytTile"><span class="ico">📺</span><b>YouTube</b><small>Open YouTube, or paste a video link below.</small></button>
+    <button class="tile focusable" id="amazonTile"><span class="ico">🛒</span><b>Amazon Music</b><small>Opens music.amazon.com — sign in there. Amazon does not allow embedding.</small></button>
+    <button class="tile focusable" data-search="lofi hip hop radio"><span class="ico">🌙</span><b>Lofi Chill</b><small>Search YouTube Music for lofi.</small></button>
+    <button class="tile focusable" data-search="phonk music"><span class="ico">🔥</span><b>Phonk</b><small>Search YouTube Music for phonk.</small></button>
+    <button class="tile focusable" data-search="tamil songs"><span class="ico">🎶</span><b>Tamil Songs</b><small>Search YouTube Music.</small></button>
+    <button class="tile focusable" id="demoTile"><span class="ico">⚡</span><b>Demo Tones</b><small>Original zap tones made by the app. No copyrighted music included.</small></button>
+  </div></section>
+
+  <section class="grid">
+    <div class="panel glass"><h2>▶ Play a link</h2>
+      <p class="hint">Paste a <b>YouTube / YouTube Music</b> song link to play inside Sai TV Music. Paste an <b>MP3 link</b> to play it. Paste an <b>Amazon Music</b> link and it opens Amazon Music in a new tab.</p>
+      <div class="form"><input id="linkInput" class="focusable" placeholder="Paste YouTube Music, YouTube, Amazon Music or MP3 link…"><button id="linkBtn" class="primary focusable">Play Link</button></div>
+      <h2 style="margin-top:28px">🔎 Search music</h2>
+      <p class="hint">Search opens YouTube Music, YouTube or Amazon Music in a new tab, then copy a song link back here if you want it inside.</p>
+      <div class="form"><input id="searchInput" class="focusable" placeholder="Song, artist, lofi, phonk…"><button id="searchYtmBtn" class="focusable">YouTube Music</button><button id="searchYtBtn" class="focusable">YouTube</button><button id="searchAmzBtn" class="focusable">Amazon</button></div>
+    </div>
+    <div class="panel glass"><h2>💾 Add MP3s</h2>
+      <div class="drop" id="dropZone">Drag &amp; drop MP3 files here<br>or use the button below</div>
+      <div class="form" style="margin-top:14px"><button id="uploadBtn" class="primary focusable">Upload MP3s</button><input id="fileInput" type="file" accept="audio/*,.mp3" multiple hidden></div>
+      <div class="form" style="margin-top:14px"><input id="mp3UrlInput" class="focusable" placeholder="MP3 URL… https://example.com/song.mp3"><button id="mp3UrlBtn" class="focusable">Add MP3 URL</button></div>
+      <p class="keys"><kbd>←↑↓→</kbd> move &nbsp;<kbd>Enter</kbd> open &nbsp;<kbd>Space</kbd> play/pause &nbsp;<kbd>N</kbd> next &nbsp;<kbd>P</kbd> prev &nbsp;<kbd>F</kbd> fullscreen &nbsp;<kbd>Esc</kbd> back</p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel glass"><h2>🎧 My MP3s</h2><div class="list" id="playlist"></div></div>
+    <div class="panel glass"><h2>⏭ Queue</h2><div class="list" id="queueList"></div></div>
+  </section>
+  <section><div class="panel glass"><h2>🕘 Recently played</h2><p class="hint">Titles and links only are remembered on this device. Uploaded MP3 files are not saved after refresh.</p><div class="list" id="recentList"></div></div></section>
+</main>
+<div id="saver"><div><div class="eyebrow">Sai TV Music</div><div class="big" id="saverTitle">🎵</div><div id="saverViz"></div><div class="hint">Press any key or tap to wake</div></div></div>
+<div id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const audio=$("audio");
+let tracks=[],current=-1,mode="none",ytId="",ytPlaying=false,shuffle=false,repeat=false,sleepTimer=null,sleepEnd=0,demoCtx=null,demoNodes=[],demoPlaying=false,lastActivity=Date.now();
+const recent=JSON.parse(localStorage.getItem("saiTVMusic.recent")||"[]");
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
+function fmt(s){if(!isFinite(s)||s<0)return"0:00";s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function cleanName(n){return n.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim()||"MP3 Song"}
+function saveRecent(title,url,source){const item={title,url:url||"",source,at:Date.now()};const i=recent.findIndex(r=>r.title===title&&r.url===item.url);if(i>=0)recent.splice(i,1);recent.unshift(item);recent.splice(12);localStorage.setItem("saiTVMusic.recent",JSON.stringify(recent));renderRecent()}
+function setNow(title,source,state){$("nowTitle").textContent=title;$("nowSource").textContent=source;$("stateLabel").textContent=state;$("saverTitle").textContent=title;document.title="▶ "+title+" • Sai TV Music";if("mediaSession"in navigator){navigator.mediaSession.metadata=new MediaMetadata({title,artist:source,album:"Sai TV Music"})}}
+function updatePlayBtn(){const playing=(mode==="mp3"&&!audio.paused)||(mode==="youtube"&&ytPlaying)||(mode==="demo"&&demoPlaying);$("playBtn").textContent=playing?"⏸ Pause":"▶ Play";$("stateLabel").textContent=playing?"Now playing":(mode==="none"?"Ready":"Paused")}
+function renderList(){
+ const pl=$("playlist"),q=$("queueList");
+ if(!tracks.length){pl.innerHTML='<div class="empty">No MP3s yet. Upload files or add an MP3 URL.</div>';q.innerHTML='<div class="empty">Queue is empty.</div>';return}
+ pl.innerHTML="";tracks.forEach((t,i)=>{const b=document.createElement("button");b.className="item focusable"+(i===current&&mode==="mp3"?" playing":"");b.innerHTML='<span class="n">'+(i===current&&mode==="mp3"?"🎵":"💾")+'</span><span><b></b><small></small></span>';b.querySelector("b").textContent=t.title;b.querySelector("small").textContent=t.source;b.onclick=()=>playTrack(i);pl.appendChild(b)});
+ q.innerHTML="";const order=[];for(let k=1;k<=tracks.length;k++){const i=(current+k)%tracks.length;if(i!==current||tracks.length===1)order.push(i)}
+ if(current<0)order.unshift(...tracks.keys());
+ [...new Set(order)].slice(0,12).forEach((i,pos)=>{const t=tracks[i];const b=document.createElement("button");b.className="item focusable";b.innerHTML='<span class="n">'+(pos+1)+'</span><span><b></b><small>Up next • '+t.source+'</small></span>';b.querySelector("b").textContent=t.title;b.onclick=()=>playTrack(i);q.appendChild(b)});
+}
+function renderRecent(){const el=$("recentList");if(!recent.length){el.innerHTML='<div class="empty">Nothing played yet.</div>';return}el.innerHTML="";recent.forEach(r=>{const b=document.createElement("button");b.className="item focusable";b.innerHTML='<span class="n">🕘</span><span><b></b><small></small></span>';b.querySelector("b").textContent=r.title;b.querySelector("small").textContent=r.source+(r.url?" • tap to play/open":"");b.onclick=()=>{if(r.url)playLink(r.url);else toast("That was an uploaded MP3 — add the file again to play it.")};el.appendChild(b)})}
+function stopDemo(){demoNodes.forEach(n=>{try{n.stop()}catch(e){}});if(demoNodes._t)clearTimeout(demoNodes._t);demoNodes=[];demoPlaying=false}
+function stopYouTube(){ytPlaying=false;$("ytBox").style.display="none";$("ytBox").innerHTML="";ytId=""}
+function playTrack(i){if(!tracks.length)return;current=(i+tracks.length)%tracks.length;const t=tracks[current];stopDemo();stopYouTube();mode="mp3";audio.src=t.url;audio.volume=$("vol").value/100;audio.play().catch(()=>toast("Tap Play to start this MP3."));setNow(t.title,t.source,"Now playing");saveRecent(t.title,t.kind==="url"?t.url:"",t.source);renderList();updatePlayBtn()}
+function addFiles(files){const list=[...files].filter(f=>f.type.startsWith("audio")||/\.mp3$/i.test(f.name));if(!list.length){toast("No audio files found.");return}const start=tracks.length;list.forEach(f=>tracks.push({title:cleanName(f.name),url:URL.createObjectURL(f),source:"My MP3 • "+(f.size/1048576).toFixed(1)+" MB",kind:"file"}));renderList();toast("Added "+list.length+" MP3"+(list.length>1?"s":"")+" 🎵");playTrack(start)}
+function addMp3Url(url){url=url.trim();if(!/^https?:\/\//i.test(url)){toast("Paste a full MP3 link starting with https://");return}const name=cleanName(decodeURIComponent(url.split("/").pop().split("?")[0]||"MP3 Song"));tracks.push({title:name,url,source:"MP3 URL",kind:"url"});renderList();playTrack(tracks.length-1)}
+function youtubeIdFrom(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.searchParams.get("v"))return u.searchParams.get("v");const m=u.pathname.match(/\/(shorts|embed|live)\/([^/?]+)/);if(m)return m[2]}catch(e){if(/^[\w-]{11}$/.test(url.trim()))return url.trim()}return""}
+function ytCommand(func,args){const f=$("ytBox").querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}
+function playYouTube(id,original){stopDemo();audio.pause();mode="youtube";ytId=id;ytPlaying=true;$("ytBox").style.display="block";$("ytBox").innerHTML='<iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&enablejsapi=1&rel=0"></iframe>';setNow("YouTube Music Song","YouTube / YouTube Music • playing inside Sai TV Music","Now playing");saveRecent("YouTube Music Song",original,"YouTube Music");renderList();updatePlayBtn();toast("Playing inside Sai TV Music ▶️ Use the video player controls for exact seek.")}
+function playLink(raw){const url=raw.trim();if(!url){toast("Paste a link first.");return}
+ if(/music\.amazon\.|amazon\.[^/]+\/.*music/i.test(url)){window.open(url,"_blank","noopener");setNow("Amazon Music","Opened in a new tab — Amazon does not allow embedding.","Opened");saveRecent("Amazon Music",url,"Amazon Music");toast("Amazon Music opened in a new tab 🛒 Sign in there.");return}
+ const id=youtubeIdFrom(url);if(id){playYouTube(id,url);return}
+ if(/\.mp3($|\?)/i.test(url)){addMp3Url(url);return}
+ if(/^https?:\/\//i.test(url)){window.open(url,"_blank","noopener");toast("Opened that link in a new tab.");return}
+ toast("That link was not recognised. Try YouTube Music, Amazon Music or MP3.");}
+function togglePlay(){
+ if(mode==="mp3"){audio.paused?audio.play():audio.pause()}
+ else if(mode==="youtube"){ytPlaying=!ytPlaying;ytCommand(ytPlaying?"playVideo":"pauseVideo")}
+ else if(mode==="demo"){demoPlaying?stopDemo():startDemo()}
+ else if(tracks.length){playTrack(0)}
+ else{toast("Add an MP3 or paste a YouTube Music link first 🎵")}
+ setTimeout(updatePlayBtn,80)}
+function nextTrack(){if(mode==="mp3"&&tracks.length){playTrack(shuffle?Math.floor(Math.random()*tracks.length):current+1)}else toast("Next works for your MP3 queue.")}
+function prevTrack(){if(mode==="mp3"&&tracks.length){if(audio.currentTime>4){audio.currentTime=0}else playTrack(current-1)}else toast("Prev works for your MP3 queue.")}
+function startDemo(){stopYouTube();audio.pause();mode="demo";demoPlaying=true;demoCtx=demoCtx||new(window.AudioContext||window.webkitAudioContext)();const notes=[261.63,329.63,392,523.25,392,329.63,293.66,392];let step=0;const gain=demoCtx.createGain();gain.gain.value=($("vol").value/100)*.16;gain.connect(demoCtx.destination);const tick=()=>{if(!demoPlaying)return;const o=demoCtx.createOscillator(),g=demoCtx.createGain();o.type="triangle";o.frequency.value=notes[step++%notes.length];g.gain.setValueAtTime(.9,demoCtx.currentTime);g.gain.exponentialRampToValueAtTime(.01,demoCtx.currentTime+.42);o.connect(g);g.connect(gain);o.start();o.stop(demoCtx.currentTime+.45);demoNodes=[o];demoNodes._t=setTimeout(tick,430)};tick();setNow("Zap Demo Tones","Original demo tones made by Sai TV Music","Now playing");saveRecent("Zap Demo Tones","","Demo");updatePlayBtn()}
+$("playBtn").onclick=togglePlay;$("nextBtn").onclick=nextTrack;$("prevBtn").onclick=prevTrack;
+$("shuffleBtn").onclick=e=>{shuffle=!shuffle;e.currentTarget.classList.toggle("on",shuffle);toast("Shuffle "+(shuffle?"on 🔀":"off"))};
+$("repeatBtn").onclick=e=>{repeat=!repeat;audio.loop=repeat;e.currentTarget.classList.toggle("on",repeat);toast("Repeat "+(repeat?"on 🔁":"off"))};
+audio.addEventListener("play",updatePlayBtn);audio.addEventListener("pause",updatePlayBtn);
+audio.addEventListener("ended",()=>{if(!repeat)nextTrack()});
+audio.addEventListener("loadedmetadata",()=>{$("durTime").textContent=fmt(audio.duration)});
+audio.addEventListener("timeupdate",()=>{$("curTime").textContent=fmt(audio.currentTime);if(audio.duration)$("seek").value=Math.round(audio.currentTime/audio.duration*1000)});
+$("seek").addEventListener("input",e=>{if(mode==="mp3"&&audio.duration)audio.currentTime=e.target.value/1000*audio.duration;else if(mode==="youtube")toast("Use the YouTube player bar to seek this song.")});
+$("vol").addEventListener("input",e=>{audio.volume=e.target.value/100;ytCommand("setVolume",[Number(e.target.value)]);localStorage.setItem("saiTVMusic.vol",e.target.value)});
+$("uploadBtn").onclick=()=>$("fileInput").click();$("uploadTile").onclick=()=>$("fileInput").click();
+$("fileInput").addEventListener("change",e=>addFiles(e.target.files));
+const dz=$("dropZone");["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag")}));["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag")}));dz.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+document.addEventListener("dragover",e=>e.preventDefault());document.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+$("mp3UrlBtn").onclick=()=>addMp3Url($("mp3UrlInput").value);
+$("linkBtn").onclick=()=>playLink($("linkInput").value);
+$("linkInput").addEventListener("keydown",e=>{if(e.key==="Enter")playLink(e.target.value)});
+$("mp3UrlInput").addEventListener("keydown",e=>{if(e.key==="Enter")addMp3Url(e.target.value)});
+function search(service){const q=$("searchInput").value.trim();if(!q){toast("Type a song or artist first.");return}const urls={ytm:"https://music.youtube.com/search?q=",yt:"https://www.youtube.com/results?search_query=",amz:"https://music.amazon.com/search/"};window.open(urls[service]+encodeURIComponent(q),"_blank","noopener");toast("Search opened in a new tab 🔎")}
+$("searchYtmBtn").onclick=()=>search("ytm");$("searchYtBtn").onclick=()=>search("yt");$("searchAmzBtn").onclick=()=>search("amz");
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")search("ytm")});
+$("ytmTile").onclick=()=>window.open("https://music.youtube.com/","_blank","noopener");
+$("ytTile").onclick=()=>window.open("https://www.youtube.com/","_blank","noopener");
+$("amazonTile").onclick=()=>{window.open("https://music.amazon.com/","_blank","noopener");toast("Amazon Music opened — sign in there 🛒")};
+document.querySelectorAll("[data-search]").forEach(b=>b.onclick=()=>window.open("https://music.youtube.com/search?q="+encodeURIComponent(b.dataset.search),"_blank","noopener"));
+$("demoTile").onclick=()=>{demoPlaying?stopDemo():startDemo();updatePlayBtn()};
+$("fsBtn").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast("Fullscreen was blocked by the browser."))};
+$("themeSel").value=localStorage.getItem("saiTVMusic.theme")||"purple";document.body.dataset.theme=$("themeSel").value;
+$("themeSel").onchange=e=>{document.body.dataset.theme=e.target.value;localStorage.setItem("saiTVMusic.theme",e.target.value)};
+$("vol").value=localStorage.getItem("saiTVMusic.vol")||85;audio.volume=$("vol").value/100;
+$("sleepSel").onchange=e=>{clearTimeout(sleepTimer);const mins=Number(e.target.value);if(!mins){$("sleepLabel").textContent="";sleepEnd=0;return}sleepEnd=Date.now()+mins*60000;sleepTimer=setTimeout(()=>{audio.pause();if(mode==="youtube"){ytCommand("pauseVideo");ytPlaying=false}stopDemo();updatePlayBtn();toast("Sleep timer stopped the music 🌙");$("sleepLabel").textContent="";sleepEnd=0},mins*60000);toast("Sleep timer: "+mins+" minutes 🌙")};
+setInterval(()=>{const d=new Date();$("clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});$("date").textContent=d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
+ if(sleepEnd&&Date.now()<sleepEnd)$("sleepLabel").textContent="Stops in "+fmt((sleepEnd-Date.now())/1000);
+ const playing=(mode==="mp3"&&!audio.paused)||(mode==="youtube"&&ytPlaying)||demoPlaying;
+ if(playing&&Date.now()-lastActivity>90000)$("saver").classList.add("show")},1000);
+function makeBars(el,n){el.innerHTML="";for(let i=0;i<n;i++){const b=document.createElement("div");b.className="bar";el.appendChild(b)}}
+makeBars($("viz"),42);makeBars($("saverViz"),36);
+setInterval(()=>{const playing=(mode==="mp3"&&!audio.paused)||(mode==="youtube"&&ytPlaying)||demoPlaying;document.querySelectorAll(".bar").forEach((b,i)=>{const wave=playing?(28+Math.abs(Math.sin(Date.now()/240+i*.65))*68+Math.random()*18):12+((i*7)%14);b.style.height=Math.min(100,wave)+"%"})},130);
+function activity(){lastActivity=Date.now();$("saver").classList.remove("show")}
+["pointerdown","keydown","touchstart","mousemove"].forEach(ev=>document.addEventListener(ev,activity,{passive:true}));
+function focusables(){return[...document.querySelectorAll(".focusable")].filter(el=>el.offsetParent!==null&&!el.disabled)}
+function moveFocus(dir){const els=focusables();if(!els.length)return;const cur=document.activeElement;if(!els.includes(cur)){els[0].focus();return}
+ const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bestScore=1e18;
+ els.forEach(el=>{if(el===cur)return;const q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
+  if(dir==="left"&&dx>=-8)return;if(dir==="right"&&dx<=8)return;if(dir==="up"&&dy>=-8)return;if(dir==="down"&&dy<=8)return;
+  const primary=(dir==="left"||dir==="right")?Math.abs(dx):Math.abs(dy),secondary=(dir==="left"||dir==="right")?Math.abs(dy):Math.abs(dx),score=primary+secondary*2.4;
+  if(score<bestScore){bestScore=score;best=el}});
+ if(best){best.focus();best.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}}
+document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.type!=="range";
+ if($("saver").classList.contains("show")){activity();return}
+ if(e.key.startsWith("Arrow")&&!typing){e.preventDefault();moveFocus(e.key.slice(5).toLowerCase())}
+ else if(e.key==="Escape"){window.scrollTo({top:0,behavior:"smooth"});$("playBtn").focus()}
+ else if(e.key===" "&&!typing&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();togglePlay()}
+ else if(!typing&&e.key.toLowerCase()==="n")nextTrack();
+ else if(!typing&&e.key.toLowerCase()==="p")prevTrack();
+ else if(!typing&&e.key.toLowerCase()==="f")$("fsBtn").click()});
+let padPrev=[];setInterval(()=>{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);if(!gp)return;const pressed=gp.buttons.map(b=>b.pressed);const hit=i=>pressed[i]&&!padPrev[i];
+ if(hit(12))moveFocus("up");if(hit(13))moveFocus("down");if(hit(14))moveFocus("left");if(hit(15))moveFocus("right");
+ if(hit(0)&&document.activeElement)document.activeElement.click();if(hit(1)){$("playBtn").focus()}padPrev=pressed},120);
+if("mediaSession"in navigator){navigator.mediaSession.setActionHandler("play",togglePlay);navigator.mediaSession.setActionHandler("pause",togglePlay);navigator.mediaSession.setActionHandler("nexttrack",nextTrack);navigator.mediaSession.setActionHandler("previoustrack",prevTrack)}
+renderList();renderRecent();updatePlayBtn();
+</script>
+</body>
+</html>
